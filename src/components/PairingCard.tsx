@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { InfoButton } from "./InfoButton";
 import { renderQrSvgDataUrl } from "../lib/qr";
 import { createPairRoom, type PairRoomCreated } from "../lib/pairing";
+import { acquireTurnstileToken } from "../lib/turnstile";
 
 interface PairingCardProps {
   open: boolean;
@@ -10,6 +11,8 @@ interface PairingCardProps {
   pairedStatus: "disconnected" | "connecting" | "waiting" | "paired";
   peerLabel: string | null;
   latencyMs: number | null;
+  turnstileSiteKey?: string;
+  turnstileTestMode?: boolean;
   onRoomCreated: (room: PairRoomCreated, hostLabel: string) => void;
   onUnpair: () => void;
   onNavigate?: (path: string) => void;
@@ -21,6 +24,8 @@ export function PairingCard({
   pairedStatus,
   peerLabel,
   latencyMs,
+  turnstileSiteKey,
+  turnstileTestMode,
   onRoomCreated,
   onUnpair,
   onNavigate
@@ -29,12 +34,19 @@ export function PairingCard({
   const [room, setRoom] = useState<PairRoomCreated | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const turnstileRef = useRef<HTMLDivElement | null>(null);
 
   const handleStartRoom = async () => {
     setBusy(true);
     setError(null);
     try {
-      const created = await createPairRoom(hostLabel);
+      const turnstileToken = await acquireTurnstileToken({
+        siteKey: turnstileSiteKey,
+        testMode: turnstileTestMode,
+        action: "pair_create",
+        container: turnstileRef.current
+      });
+      const created = await createPairRoom(hostLabel, turnstileToken);
       setRoom(created);
       onRoomCreated(created, hostLabel);
     } catch (e) {
@@ -136,6 +148,8 @@ export function PairingCard({
               {error}
             </p>
           ) : null}
+
+          <div ref={turnstileRef} aria-live="polite" style={{ marginBlockStart: "8px" }} />
 
           {room && joinUrl ? (
             <div className="panel-card" style={{ alignItems: "center", textAlign: "center" }}>

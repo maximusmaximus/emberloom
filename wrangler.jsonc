@@ -30,6 +30,7 @@
     "GOOGLE_CLIENT_ID": "",
     "TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
     "TURNSTILE_TEST_MODE": "true",
+    "TURNSTILE_HOSTNAMES": "",
     "PAGES_URL": "https://maximusmaximus.github.io/emberloom/"
   },
   "d1_databases": [
@@ -81,6 +82,7 @@
         "GOOGLE_CLIENT_ID": "",
         "TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
         "TURNSTILE_TEST_MODE": "true",
+        "TURNSTILE_HOSTNAMES": "",
         "PAGES_URL": "https://maximusmaximus.github.io/emberloom/"
       },
       "d1_databases": [
@@ -126,6 +128,7 @@
         "GOOGLE_CLIENT_ID": "",
         "TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
         "TURNSTILE_TEST_MODE": "true",
+        "TURNSTILE_HOSTNAMES": "",
         "PAGES_URL": "https://maximusmaximus.github.io/emberloom/"
       },
       "d1_databases": [

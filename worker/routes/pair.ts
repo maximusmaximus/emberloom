@@ -46,11 +46,11 @@ export async function handlePairRoute(request: Request, env: Env): Promise<Respo
     const parsed = CreateRoomSchema.safeParse(await request.json().catch(() => ({})));
     if (!parsed.success) return jsonResponse({ error: "Invalid pairing room request" }, 400);
 
-    const tsOk = await verifyTurnstileToken(
-      parsed.data.turnstileToken,
-      env,
-      request.headers.get("cf-connecting-ip")
-    );
+    const tsOk = await verifyTurnstileToken(parsed.data.turnstileToken, env, {
+      remoteIp: request.headers.get("cf-connecting-ip"),
+      expectedAction: "pair_create",
+      requestHostname: url.hostname
+    });
     if (!tsOk) return jsonResponse({ error: "Turnstile check failed" }, 403);
 
     const roomId = randomId(12);

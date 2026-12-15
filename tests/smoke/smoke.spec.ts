@@ -57,7 +57,11 @@ test.describe("Post-deploy smoke suite (under 2 minutes)", () => {
     expect(buf.readUInt32BE(20)).toBe(630);
   });
 
-  test("6. Pairing room can be created and rejected after expiry", async ({ request }) => {
+  test("6. Pairing room lifecycle & Turnstile enforcement", async ({ request }) => {
+    const meRes = await request.get("/api/me");
+    expect(meRes.status()).toBe(200);
+    const me = (await meRes.json()) as { turnstileTestMode?: boolean };
+
     const createRes = await request.post("/pair/rooms", {
       headers: { "X-Emberloom-CSRF": "1" },
       data: {
@@ -66,6 +70,18 @@ test.describe("Post-deploy smoke suite (under 2 minutes)", () => {
         ttlMs: 120
       }
     });
+
+    if (me.turnstileTestMode === false) {
+      // Production with real Turnstile active must fail-closed on test dummy tokens
+      expect(createRes.status()).toBe(403);
+      const joinUnknown = await request.post("/pair/join", {
+        headers: { "X-Emberloom-CSRF": "1" },
+        data: { code: "ZZ9999", guestLabel: "Smoke Late" }
+      });
+      expect(joinUnknown.status()).toBe(404);
+      return;
+    }
+
     expect(createRes.status()).toBe(201);
     const { code } = (await createRes.json()) as { code: string };
     expect(code).toHaveLength(6);

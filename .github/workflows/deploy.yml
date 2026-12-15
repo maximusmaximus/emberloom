@@ -26,10 +26,17 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      - run: npx wrangler deploy --env staging
+      - name: Deploy staging Worker
+        run: |
+          args=(deploy --env staging)
+          if [ -n "${GOOGLE_CLIENT_ID:-}" ]; then
+            args+=(--var "GOOGLE_CLIENT_ID:${GOOGLE_CLIENT_ID}")
+          fi
+          npx wrangler "${args[@]}"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID }}
       - run: npx playwright install --with-deps chromium
       - run: npm run test:smoke
         env:
@@ -51,10 +58,26 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      - run: npx wrangler deploy
+      - name: Deploy production Worker
+        run: |
+          args=(deploy)
+          if [ -n "${GOOGLE_CLIENT_ID:-}" ]; then
+            args+=(--var "GOOGLE_CLIENT_ID:${GOOGLE_CLIENT_ID}")
+          fi
+          if [ -n "${TURNSTILE_SITE_KEY:-}" ] && [ "${TURNSTILE_SITE_KEY}" != "1x00000000000000000000AA" ]; then
+            args+=(--var "TURNSTILE_SITE_KEY:${TURNSTILE_SITE_KEY}")
+            args+=(--var "TURNSTILE_TEST_MODE:false")
+          fi
+          if [ -n "${TURNSTILE_HOSTNAMES:-}" ]; then
+            args+=(--var "TURNSTILE_HOSTNAMES:${TURNSTILE_HOSTNAMES}")
+          fi
+          npx wrangler "${args[@]}"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID }}
+          TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
+          TURNSTILE_HOSTNAMES: ${{ vars.TURNSTILE_HOSTNAMES }}
       - run: npx playwright install --with-deps chromium
       - run: npm run test:smoke
         env:

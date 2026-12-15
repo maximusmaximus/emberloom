@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ModuleShell } from "../components/ModuleShell";
 import { InfoButton } from "../components/InfoButton";
 import { formatBytes, formatDate, t } from "../i18n";
@@ -53,6 +53,7 @@ export function VaultView({
   const [error, setError] = useState<string | null>(null);
   const [syncBusy, setSyncBusy] = useState(false);
   const [shelfName, setShelfName] = useState("");
+  const googleBtnRef = useRef<HTMLDivElement | null>(null);
 
   const refresh = async () => {
     const [list, cols, q] = await Promise.all([
@@ -126,7 +127,13 @@ export function VaultView({
             accounts?: {
               id?: {
                 initialize: (cfg: Record<string, unknown>) => void;
-                prompt: () => void;
+                prompt: (
+                  cb?: (notification: {
+                    isNotDisplayed?: () => boolean;
+                    isSkippedMoment?: () => boolean;
+                  }) => void
+                ) => void;
+                renderButton?: (el: HTMLElement, opts: Record<string, unknown>) => void;
               };
             };
           };
@@ -143,6 +150,7 @@ export function VaultView({
       googleApi?.accounts?.id?.initialize({
         client_id: session.googleClientId,
         nonce,
+        ux_mode: "popup",
         callback: async (resp: { credential?: string }) => {
           if (!resp.credential) return;
           try {
@@ -154,7 +162,21 @@ export function VaultView({
           }
         }
       });
-      googleApi?.accounts?.id?.prompt();
+      googleApi?.accounts?.id?.prompt((notification) => {
+        if (
+          (notification.isNotDisplayed?.() || notification.isSkippedMoment?.()) &&
+          googleBtnRef.current &&
+          googleApi?.accounts?.id?.renderButton
+        ) {
+          googleBtnRef.current.innerHTML = "";
+          googleApi.accounts.id.renderButton(googleBtnRef.current, {
+            theme: "filled_black",
+            size: "large",
+            text: "signin_with",
+            shape: "pill"
+          });
+        }
+      });
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not start Google sign-in.");
     }
@@ -392,7 +414,12 @@ export function VaultView({
                     className="btn btn-sm"
                     onClick={async () => {
                       await signOutAccount();
-                      onSessionChange({ signedIn: false });
+                      onSessionChange({
+                        signedIn: false,
+                        googleClientId: session.googleClientId,
+                        turnstileSiteKey: session.turnstileSiteKey,
+                        turnstileTestMode: session.turnstileTestMode
+                      });
                     }}
                   >
                     Sign out
@@ -402,7 +429,12 @@ export function VaultView({
                     className="btn btn-danger btn-sm"
                     onClick={async () => {
                       await deleteCloudAccount();
-                      onSessionChange({ signedIn: false });
+                      onSessionChange({
+                        signedIn: false,
+                        googleClientId: session.googleClientId,
+                        turnstileSiteKey: session.turnstileSiteKey,
+                        turnstileTestMode: session.turnstileTestMode
+                      });
                       setMessage("Cloud data deleted. Local creations remain on this device.");
                     }}
                   >
@@ -431,6 +463,7 @@ export function VaultView({
                 >
                   Sign in with Google
                 </button>
+                <div ref={googleBtnRef} aria-live="polite" />
               </div>
             )}
           </div>

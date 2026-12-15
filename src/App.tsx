@@ -482,6 +482,8 @@ export function App() {
             pairedStatus={pairStatus}
             peerLabel={peerLabel}
             latencyMs={pairLatency}
+            turnstileSiteKey={session.turnstileSiteKey}
+            turnstileTestMode={session.turnstileTestMode}
             onRoomCreated={handleRoomCreated}
             onUnpair={handleUnpair}
             onNavigate={navigate}

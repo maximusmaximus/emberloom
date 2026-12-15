@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { InfoButton } from "./InfoButton";
 import { renderQrSvgDataUrl } from "../lib/qr";
@@ -8,6 +8,7 @@ import {
   type SessionInfo,
   type ShareResponse
 } from "../lib/api";
+import { acquireTurnstileToken } from "../lib/turnstile";
 import { exportDuskloomBundle, type CreationRecord } from "../lib/bundle";
 import { recordMetric } from "../lib/telemetry";
 
@@ -38,16 +39,23 @@ export function ShareBar({
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const turnstileRef = useRef<HTMLDivElement | null>(null);
 
   const handleCreateLink = async () => {
     setBusy(true);
     setError(null);
     recordMetric("module", "share_pressed", undefined, creation.kind);
     try {
+      const turnstileToken = await acquireTurnstileToken({
+        siteKey: session.turnstileSiteKey,
+        testMode: session.turnstileTestMode,
+        action: "share_create",
+        container: turnstileRef.current
+      });
       const res = await createOnlineShare({
         creationId: creation.id,
         visibility,
-        turnstileToken: "1x00000000000000000000AA",
+        turnstileToken,
         title: title.trim() || "Emberloom Creation",
         moduleKind: creation.kind,
         palette: creation.palette,
@@ -284,6 +292,7 @@ export function ShareBar({
               </button>
             </div>
           )}
+          <div ref={turnstileRef} aria-live="polite" style={{ marginBlockStart: "8px" }} />
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

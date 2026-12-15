@@ -95,7 +95,8 @@ export function applySecurityHeaders(response: Response, nonce?: string): Respon
     [
       "default-src 'self'",
       `script-src ${scriptSrc}`,
-      "style-src 'self' 'unsafe-inline'",
+      "style-src 'self' 'unsafe-inline' https://accounts.google.com",
+      "frame-src 'self' https://accounts.google.com https://challenges.cloudflare.com",
       "img-src 'self' data: blob:",
       "media-src 'self' blob:",
       "connect-src 'self' wss: ws: https://accounts.google.com https://challenges.cloudflare.com",

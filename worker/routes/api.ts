@@ -198,7 +198,9 @@ export async function handleApiRoute(request: Request, env: Env): Promise<Respon
         accountId: account.id,
         displayName: session.displayName,
         quotaBytes: account.quota_bytes,
-        googleClientId: env.GOOGLE_CLIENT_ID || ""
+        googleClientId: env.GOOGLE_CLIENT_ID || "",
+        turnstileSiteKey: env.TURNSTILE_SITE_KEY || "",
+        turnstileTestMode: env.TURNSTILE_TEST_MODE === "true"
       },
       200,
       { "set-cookie": cookie }
@@ -227,7 +229,8 @@ export async function handleApiRoute(request: Request, env: Env): Promise<Respon
       return jsonResponse({
         signedIn: false,
         googleClientId: env.GOOGLE_CLIENT_ID || "",
-        turnstileSiteKey: env.TURNSTILE_SITE_KEY || ""
+        turnstileSiteKey: env.TURNSTILE_SITE_KEY || "",
+        turnstileTestMode: env.TURNSTILE_TEST_MODE === "true"
       });
     }
     await ensureSchema(env.DB);
@@ -241,7 +244,8 @@ export async function handleApiRoute(request: Request, env: Env): Promise<Respon
       displayName: active.session.displayName,
       quotaBytes: acct?.quota_bytes ?? 524_288_000,
       googleClientId: env.GOOGLE_CLIENT_ID || "",
-      turnstileSiteKey: env.TURNSTILE_SITE_KEY || ""
+      turnstileSiteKey: env.TURNSTILE_SITE_KEY || "",
+      turnstileTestMode: env.TURNSTILE_TEST_MODE === "true"
     });
   }
 
@@ -370,11 +374,11 @@ export async function handleApiRoute(request: Request, env: Env): Promise<Respon
     const parsed = CreateShareSchema.safeParse(await request.json().catch(() => null));
     if (!parsed.success) return jsonResponse({ error: "Invalid share request" }, 400);
 
-    const tsValid = await verifyTurnstileToken(
-      parsed.data.turnstileToken,
-      env,
-      request.headers.get("cf-connecting-ip")
-    );
+    const tsValid = await verifyTurnstileToken(parsed.data.turnstileToken, env, {
+      remoteIp: request.headers.get("cf-connecting-ip"),
+      expectedAction: "share_create",
+      requestHostname: url.hostname
+    });
     if (!tsValid) {
       return jsonResponse({ error: "Turnstile verification failed" }, 403);
     }

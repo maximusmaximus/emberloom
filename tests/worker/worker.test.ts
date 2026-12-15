@@ -62,6 +62,9 @@ describe("Cloudflare Worker runtime tests (workerd)", () => {
     const res = await SELF.fetch("https://emberloom.test/healthz");
     expect(res.status).toBe(200);
     expect(res.headers.get("content-security-policy")).toContain("frame-ancestors 'none'");
+    expect(res.headers.get("content-security-policy")).toContain(
+      "frame-src 'self' https://accounts.google.com https://challenges.cloudflare.com"
+    );
     expect(res.headers.get("x-content-type-options")).toBe("nosniff");
     expect(res.headers.get("permissions-policy")).toContain("geolocation=()");
     const body = (await res.json()) as { status: string; release: string };

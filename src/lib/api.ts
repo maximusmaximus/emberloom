@@ -10,6 +10,7 @@ export interface SessionInfo {
   usedBytes?: number;
   googleClientId?: string;
   turnstileSiteKey?: string;
+  turnstileTestMode?: boolean;
 }
 
 export interface ShareResponse {

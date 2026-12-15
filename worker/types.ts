@@ -13,6 +13,7 @@ export interface Env {
   TURNSTILE_SITE_KEY?: string;
   TURNSTILE_SECRET_KEY?: string;
   TURNSTILE_TEST_MODE?: string;
+  TURNSTILE_HOSTNAMES?: string;
   SUB_SALT?: string;
   PAGES_URL?: string;
 }

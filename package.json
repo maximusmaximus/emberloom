@@ -23,6 +23,7 @@
     "test:e2e": "playwright test",
     "test:smoke": "playwright test --config playwright.smoke.config.ts",
     "cf:types": "wrangler types",
+    "cf:provision": "node scripts/provision-cloudflare.mjs",
     "format": "prettier --write \"src/**/*.{ts,tsx,css,json}\" \"worker/**/*.ts\" \"tests/**/*.{ts,tsx}\" \"scripts/**/*.mjs\" \"tokens/**/*.json\""
   },
   "dependencies": {
