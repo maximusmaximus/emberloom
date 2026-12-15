@@ -5,12 +5,28 @@ import { Swatch } from "../components/Swatch";
 import { Timeline } from "../components/Timeline";
 import { SensorGate, type SensorState } from "../components/SensorGate";
 import { PocketTray } from "../components/PocketTray";
-import {
-  buildSpriteSheet,
-  encodePixelGridToPng,
-  STYLE_STARTERS,
-  type PoseName
-} from "../lib/spriteEngine";
+import type { PoseName, SpriteSheetResult } from "../lib/spriteEngine";
+
+const STYLE_STARTERS = [
+  {
+    id: "dusk-ember",
+    name: "Dusk Ember",
+    palette: ["#120d1d", "#35214d", "#d95b7a", "#f07b42", "#f6c453", "#f6f0fa"],
+    outlineHex: "#120d1d"
+  },
+  {
+    id: "twilight-river",
+    name: "Twilight River",
+    palette: ["#0e1628", "#243b6b", "#5c7bd9", "#7ec8e3", "#f6c453", "#f2f6ff"],
+    outlineHex: "#0e1628"
+  },
+  {
+    id: "rose-lantern",
+    name: "Rose Lantern",
+    palette: ["#1a0d1c", "#4d1d3c", "#a8325e", "#e86a82", "#ffd29d", "#fff5ee"],
+    outlineHex: "#1a0d1c"
+  }
+] as const;
 import { createSampleCharacterGrid, hexToRgba, type PixelGrid } from "../lib/sampleCharacter";
 import { isMediaSupported } from "../lib/sensors";
 import type { CreationRecord } from "../lib/bundle";
@@ -84,7 +100,7 @@ export function AtelierView({
 
   const selectedStyle = STYLE_STARTERS.find((s) => s.id === styleId);
 
-  const [spriteResult, setSpriteResult] = useState<ReturnType<typeof buildSpriteSheet>>(() => ({
+  const [spriteResult, setSpriteResult] = useState<SpriteSheetResult>(() => ({
     sheet: grid,
     frames: [],
     palette: ["#120d1d", "#35214d", "#d95b7a", "#f07b42", "#f6c453", "#f6f0fa"],
@@ -92,7 +108,7 @@ export function AtelierView({
     atlasJson: "{}"
   }));
 
-  // Yield sprite generation off the initial paint / main thread via macrotask + Web Worker when available
+  // Run sprite sheet generation off the main thread in sprite.worker.ts (with graceful fallback)
   useEffect(() => {
     let cancelled = false;
     const opts = {
@@ -102,13 +118,58 @@ export function AtelierView({
       outlineHex: selectedStyle?.outlineHex ?? "#120d1d",
       autoMirror,
       removeBackground: true,
-      stylePalette: selectedStyle?.palette
+      stylePalette: selectedStyle ? [...selectedStyle.palette] : undefined
     };
-    const timer = setTimeout(() => {
+
+    const runFallback = () => {
+      void import("../lib/spriteEngine").then(({ buildSpriteSheet }) => {
+        if (!cancelled) setSpriteResult(buildSpriteSheet(grid, opts));
+      });
+    };
+
+    const runInWorkerOrIdle = () => {
       if (cancelled) return;
-      const computed = buildSpriteSheet(grid, opts);
-      if (!cancelled) setSpriteResult(computed);
-    }, 0);
+      if (typeof Worker !== "undefined") {
+        try {
+          const worker = new Worker(new URL("../workers/sprite.worker.ts", import.meta.url), {
+            type: "module"
+          });
+          worker.onmessage = (
+            ev: MessageEvent<{
+              sheet: PixelGrid;
+              palette: string[];
+              detectedPitch: number;
+              atlasJson: string;
+            }>
+          ) => {
+            if (!cancelled) {
+              const parsedAtlas = JSON.parse(ev.data.atlasJson) as {
+                frames: SpriteSheetResult["frames"];
+              };
+              setSpriteResult({
+                sheet: ev.data.sheet,
+                frames: parsedAtlas.frames ?? [],
+                palette: ev.data.palette,
+                detectedPitch: ev.data.detectedPitch,
+                atlasJson: ev.data.atlasJson
+              });
+            }
+            worker.terminate();
+          };
+          worker.onerror = () => {
+            worker.terminate();
+            runFallback();
+          };
+          worker.postMessage({ id: 1, grid, options: opts });
+          return;
+        } catch {
+          // fallback below
+        }
+      }
+      runFallback();
+    };
+
+    const timer = setTimeout(runInWorkerOrIdle, 180);
     return () => {
       cancelled = true;
       clearTimeout(timer);
@@ -127,12 +188,18 @@ export function AtelierView({
     ctx.putImageData(imgData, 0, 0);
   }, [grid]);
 
-  // Animate active pose preview
+  // Animate active pose preview (delayed slightly past initial paint)
   useEffect(() => {
-    const timer = setInterval(() => {
-      setAnimFrame((f) => (f + 1) % 4);
-    }, 220);
-    return () => clearInterval(timer);
+    let timer: ReturnType<typeof setInterval> | null = null;
+    const startDelay = setTimeout(() => {
+      timer = setInterval(() => {
+        setAnimFrame((f) => (f + 1) % 4);
+      }, 240);
+    }, 600);
+    return () => {
+      clearTimeout(startDelay);
+      if (timer) clearInterval(timer);
+    };
   }, []);
 
   useEffect(() => {
@@ -307,7 +374,8 @@ export function AtelierView({
     commitGrid({ width: pixelSize, height: pixelSize, data }, "Camera snap");
   };
 
-  const handleDownloadSheetPng = () => {
+  const handleDownloadSheetPng = async () => {
+    const { encodePixelGridToPng } = await import("../lib/spriteEngine");
     const png = encodePixelGridToPng(spriteResult.sheet);
     const copy = new Uint8Array(png.byteLength);
     copy.set(png);
@@ -331,7 +399,8 @@ export function AtelierView({
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
-  const triggerShare = () => {
+  const triggerShare = async () => {
+    const { encodePixelGridToPng } = await import("../lib/spriteEngine");
     const pngBytes = encodePixelGridToPng(spriteResult.sheet);
     const stillDataUrl = sheetCanvasRef.current?.toDataURL("image/png") ?? "";
     const creation: CreationRecord = {
@@ -381,7 +450,7 @@ export function AtelierView({
       title="Atelier"
       subtitle="Draw, upload or capture a character to weave a crisp pixel sprite sheet."
       saveStatus={saveStatus}
-      onShare={triggerShare}
+      onShare={() => void triggerShare()}
       onNavigate={onNavigate}
       extraHeaderActions={
         <button
@@ -568,7 +637,7 @@ export function AtelierView({
               <button
                 type="button"
                 className="btn btn-primary btn-sm"
-                onClick={handleDownloadSheetPng}
+                onClick={() => void handleDownloadSheetPng()}
                 data-testid="download-sheet-btn"
               >
                 Download PNG

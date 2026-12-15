@@ -72,7 +72,13 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps
+      - name: Install required Playwright browser
+        run: |
+          case "${{ matrix.project }}" in
+            *webkit*) npx playwright install --with-deps webkit ;;
+            *firefox*) npx playwright install --with-deps firefox ;;
+            *) npx playwright install --with-deps chromium ;;
+          esac
       - uses: actions/download-artifact@v8
         with:
           name: dist

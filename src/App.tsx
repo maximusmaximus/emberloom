@@ -23,8 +23,7 @@ import {
   type StampRecord
 } from "./lib/storage";
 import { fetchMe, type SessionInfo } from "./lib/api";
-import { PairChannel, type ControllerPacket, type PairRoomCreated } from "./lib/pairing";
-import { recordMetric, setTelemetryOptOut } from "./lib/telemetry";
+import type { ControllerPacket, PairChannel, PairRoomCreated } from "./lib/pairing";
 import type { CreationRecord } from "./lib/cryptoHash";
 import type { ModuleId } from "./generated/tokens";
 import { t } from "./i18n";
@@ -117,7 +116,9 @@ export function App() {
       root.setAttribute("data-theme", prefs.theme);
     }
     root.setAttribute("data-reduced-motion", effectiveReducedMotion ? "true" : "false");
-    setTelemetryOptOut(prefs.telemetryOptOut);
+    void import("./lib/telemetry").then(({ setTelemetryOptOut }) =>
+      setTelemetryOptOut(prefs.telemetryOptOut)
+    );
   }, [prefs, effectiveReducedMotion]);
 
   // Browser history sync
@@ -169,7 +170,9 @@ export function App() {
     setRoute(path);
     const mod = path.replace("/", "") as ModuleId;
     if (["atelier", "puppet", "score", "skyline", "vault"].includes(mod)) {
-      recordMetric("module", "opened", undefined, mod);
+      void import("./lib/telemetry").then(({ recordMetric }) =>
+        recordMetric("module", "opened", undefined, mod)
+      );
       setPrefs((prev) => {
         const next = { ...prev, lastModule: mod };
         writePreferencesCookie(next);
@@ -232,17 +235,19 @@ export function App() {
 
   const handleRoomCreated = (room: PairRoomCreated, hostLabel: string) => {
     hostChannelRef.current?.close(true);
-    const ch = new PairChannel({
-      onStatus: (s, label) => {
-        setPairStatus(s);
-        if (label) setPeerLabel(label);
-      },
-      onPacket: (pkt) => setPairedPacket(pkt),
-      onLatency: (ms) => setPairLatency(ms),
-      onError: () => setPairStatus("disconnected")
+    void import("./lib/pairing").then(({ PairChannel: PairChannelCtor }) => {
+      const ch = new PairChannelCtor({
+        onStatus: (s, label) => {
+          setPairStatus(s);
+          if (label) setPeerLabel(label);
+        },
+        onPacket: (pkt) => setPairedPacket(pkt),
+        onLatency: (ms) => setPairLatency(ms),
+        onError: () => setPairStatus("disconnected")
+      });
+      hostChannelRef.current = ch;
+      ch.connect(room.roomId, "host", room.hostSecret, hostLabel);
     });
-    hostChannelRef.current = ch;
-    ch.connect(room.roomId, "host", room.hostSecret, hostLabel);
   };
 
   const handleUnpair = () => {
