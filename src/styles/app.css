@@ -175,7 +175,6 @@ a {
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color calc(var(--motion-fast) * var(--motion-scale)) ease;
 }
 
 .nav-item:hover {
@@ -256,9 +255,7 @@ a {
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
-  transition:
-    transform calc(var(--motion-fast) * var(--motion-scale)) ease,
-    background-color calc(var(--motion-fast) * var(--motion-scale)) ease;
+  transition: transform calc(var(--motion-fast) * var(--motion-scale)) ease;
 }
 
 .btn:hover:not(:disabled) {

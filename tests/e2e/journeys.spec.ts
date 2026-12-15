@@ -246,20 +246,28 @@ test.describe("Emberloom core user journeys", () => {
     test(`10. Accessibility (axe-core) passes across all views in ${theme} theme`, async ({
       page
     }) => {
-      const routes = ["/atelier", "/puppet", "/score", "/skyline", "/vault", "/privacy"];
-      for (const r of routes) {
-        await page.goto(r);
+      const routes: Array<{ path: string; readySelector: string }> = [
+        { path: "/atelier", readySelector: 'section[data-module="atelier"]' },
+        { path: "/puppet", readySelector: 'section[data-module="puppet"]' },
+        { path: "/score", readySelector: 'section[data-module="score"]' },
+        { path: "/skyline", readySelector: 'section[data-module="skyline"]' },
+        { path: "/vault", readySelector: 'section[data-module="vault"]' },
+        { path: "/privacy", readySelector: '[data-testid="cookie-table"]' }
+      ];
+      for (const { path, readySelector } of routes) {
+        await page.goto(path);
+        await page.waitForSelector(readySelector);
+        await expect(page.locator("#el-boot")).toHaveCount(0, { timeout: 5000 });
         await page.evaluate((th) => {
           document.documentElement.setAttribute("data-theme", th);
         }, theme);
-        await page.waitForSelector("main h1");
         const results = await new AxeBuilder({ page }).analyze();
         const seriousOrCritical = results.violations.filter(
           (v) => v.impact === "serious" || v.impact === "critical"
         );
         expect(
           seriousOrCritical,
-          `A11y violations on ${r} (${theme}): ${JSON.stringify(seriousOrCritical.map((v) => v.id))}`
+          `A11y violations on ${path} (${theme}): ${JSON.stringify(seriousOrCritical.map((v) => v.id))}`
         ).toEqual([]);
       }
     });
