@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Emberloom mark">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="62%" r="46%">
+      <stop offset="0%" stop-color="#f6c453"/>
+      <stop offset="55%" stop-color="#f07b42"/>
+      <stop offset="100%" stop-color="#120d1d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="t" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d95b7a"/>
+      <stop offset="100%" stop-color="#f6c453"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="#120d1d"/>
+  <circle cx="64" cy="72" r="46" fill="url(#g)" opacity="0.55"/>
+  <circle cx="64" cy="70" r="24" fill="#f6c453"/>
+  <path d="M18 22 C 30 78, 56 88, 64 76 C 72 64, 92 86, 110 86" fill="none" stroke="url(#t)" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M16 96 H112 M26 96 V82 H36 V96 M44 96 V74 H54 V96 M62 96 V79 H72 V96 M80 96 V72 H92 V96 M98 96 V84 H106 V96" stroke="#35214d" stroke-width="2" fill="#271d3d"/>
+</svg>

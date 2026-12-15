@@ -1,0 +1,140 @@
+{
+  "module.atelier": {
+    "label": "Atelier",
+    "info": "Draw, upload or capture a character to build a crisp pixel sprite sheet with idle, walk, run and jump cycles. Camera capture stays on your device. Everything saves locally first; press Share to create a Postcard.",
+    "learnMore": "/privacy"
+  },
+  "module.puppet": {
+    "label": "Puppet",
+    "info": "Turn your character into a rigged avatar that blinks, breathes, turns its head and moves its mouth. Optional front camera, gyro and mic run on your device with pointer and keyboard fallbacks.",
+    "learnMore": "/privacy"
+  },
+  "module.score": {
+    "label": "Score",
+    "info": "Grow a reproducible Web Audio soundtrack directly from your character's palette and mood. Optional microphone pitch or beat tapping runs live in memory and is never recorded unless you export.",
+    "learnMore": "/privacy"
+  },
+  "module.skyline": {
+    "label": "Skyline",
+    "info": "Swing your character through a painted sunset city with ropes, climbs and checkpoints. Play with keyboard, touch or a paired phone controller while your Score soundtrack swells with speed.",
+    "learnMore": "/privacy"
+  },
+  "module.vault": {
+    "label": "Vault",
+    "info": "Browse local creations, collections, Pocket items and reusable Stamps. Export or import .duskloom bundles offline, or sign in with Google to sync and share online.",
+    "learnMore": "/privacy"
+  },
+  "module.postcard": {
+    "label": "Postcard",
+    "info": "Freeze a still or loop into a shareable card with your palette and credits. Sign in with Google for an unlisted link with a 1200 by 630 preview image, or download the card locally.",
+    "learnMore": "/privacy"
+  },
+  "menu.pair": {
+    "label": "Pair phone",
+    "info": "Use your phone as a controller and motion sensor for this screen. Scan the QR code or type the six-character code to connect without an account."
+  },
+  "menu.settings": {
+    "label": "Settings",
+    "info": "Choose dark, light or high-contrast themes, lower motion, pick a graphics quality tier and manage cookies and cookieless telemetry."
+  },
+  "menu.privacy": {
+    "label": "Privacy",
+    "info": "Read plain-language terms, inspect every cookie and browser store Emberloom uses, change your choices or clear stored data."
+  },
+  "atelier.palette": {
+    "label": "Palette size",
+    "info": "How many colours the sprite uses. Fewer colours look chunkier and more retro."
+  },
+  "atelier.pitch": {
+    "label": "Pixel size",
+    "info": "Native pixel grid resolution snapped by the grid extractor so sprite sheets stay crisp with zero blur."
+  },
+  "atelier.outline": {
+    "label": "Outline pass",
+    "info": "Draws a clean one-pixel silhouette border around the sprite so it reads clearly against dusk skies."
+  },
+  "atelier.mirror": {
+    "label": "Auto-mirror",
+    "info": "Builds left-facing animation frames automatically from the right-facing pose mannequins."
+  },
+  "atelier.camera": {
+    "label": "Camera capture",
+    "info": "Uses your rear camera to snap a character drawing. Frames stay in memory on this device and are never uploaded unless you save and sync."
+  },
+  "atelier.style": {
+    "label": "Style starter",
+    "info": "Applies a bundled dusk palette and outline preset locally without calling any external AI service."
+  },
+  "puppet.layers": {
+    "label": "Split layers",
+    "info": "Separates your character into head, eyes, mouth, hair and body regions for smooth mesh deformation."
+  },
+  "puppet.face": {
+    "label": "Face follow",
+    "info": "Tracks head turn and blink cues on your device using the front camera. Video frames are never uploaded."
+  },
+  "puppet.tilt": {
+    "label": "Tilt rig",
+    "info": "Uses phone orientation sensors to sway head turn and hair physics, with pointer and keyboard fallbacks."
+  },
+  "puppet.mic": {
+    "label": "Voice mouth",
+    "info": "Drives mouth shapes from live microphone volume in memory. Nothing is recorded or uploaded."
+  },
+  "puppet.motioncheck": {
+    "label": "Motion check",
+    "info": "Plays a nine-pose head turn and blink-during-speech routine so you can spot any layer tearing."
+  },
+  "score.mood": {
+    "label": "Mood tempo",
+    "info": "Sets the soundtrack tempo and groove energy while your character palette picks scale mode and timbre."
+  },
+  "score.voice": {
+    "label": "Voice melody",
+    "info": "Analyses live microphone pitch to steer the melody line. Audio stays in memory unless you export a clip."
+  },
+  "score.seed": {
+    "label": "Score seed",
+    "info": "A deterministic seed number saved in your recipe JSON so the exact same soundtrack can be reproduced later."
+  },
+  "score.export": {
+    "label": "Export WAV",
+    "info": "Renders a clean 30-second WAV clip and reproducible recipe JSON right in your browser."
+  },
+  "skyline.tilt": {
+    "label": "Tilt steering",
+    "info": "Maps gyro tilt to swing steer after a quick neutral-pose calibration. Arrow keys and touch buttons always work too."
+  },
+  "skyline.quality": {
+    "label": "Quality tier",
+    "info": "Switches between High, Balanced and Saver graphics effects to hold a steady frame rate and save battery."
+  },
+  "skyline.scoretie": {
+    "label": "Dynamic score",
+    "info": "Plays your Score soundtrack in the city, ducking softly at rest and swelling as your swing speed climbs."
+  },
+  "share.link": {
+    "label": "Share link",
+    "info": "Creates an unlisted link anyone with the address can view, with a 1200 by 630 preview image. You can unshare anytime."
+  },
+  "vault.sync": {
+    "label": "Sync",
+    "info": "Sign in with Google to sync creations to Cloudflare D1 and R2 across devices. You can stop or delete cloud data anytime."
+  },
+  "vault.export": {
+    "label": "Export all",
+    "info": "Packs your creations, assets, postcards and licence into a single portable .duskloom ZIP bundle."
+  },
+  "vault.pocket": {
+    "label": "Pocket tray",
+    "info": "One-tap tray that carries your active character, palette, rig and score recipe across every module."
+  },
+  "vault.stamp": {
+    "label": "Save stamp",
+    "info": "Saves the current palette, rig settings or score recipe as a reusable stamp you can apply to any character."
+  },
+  "vault.deletecloud": {
+    "label": "Delete cloud",
+    "info": "Removes your D1 account rows and R2 files, revokes share links and signs out while keeping local creations intact."
+  }
+}

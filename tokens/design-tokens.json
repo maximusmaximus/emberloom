@@ -1,0 +1,113 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "color": {
+    "dusk": {
+      "ink": { "$value": "#120d1d", "$type": "color" },
+      "inkElevated": { "$value": "#1c152c", "$type": "color" },
+      "plum": { "$value": "#35214d", "$type": "color" },
+      "rose": { "$value": "#d95b7a", "$type": "color" },
+      "ember": { "$value": "#f07b42", "$type": "color" },
+      "gold": { "$value": "#f6c453", "$type": "color" },
+      "haze": { "$value": "#b9a7d6", "$type": "color" },
+      "mist": { "$value": "#f6f0fa", "$type": "color" }
+    },
+    "dark": {
+      "bg": { "$value": "#120d1d", "$type": "color" },
+      "surface": { "$value": "#1c152c", "$type": "color" },
+      "surfaceRaised": { "$value": "#271d3d", "$type": "color" },
+      "border": { "$value": "#5c487d", "$type": "color" },
+      "text": { "$value": "#f6f0fa", "$type": "color" },
+      "textMuted": { "$value": "#cbbde3", "$type": "color" },
+      "accent": { "$value": "#f6c453", "$type": "color" },
+      "accentText": { "$value": "#120d1d", "$type": "color" },
+      "secondary": { "$value": "#f07b42", "$type": "color" },
+      "danger": { "$value": "#ff7a8a", "$type": "color" },
+      "success": { "$value": "#6ee7b7", "$type": "color" },
+      "focus": { "$value": "#ffd97d", "$type": "color" }
+    },
+    "light": {
+      "bg": { "$value": "#faf5f2", "$type": "color" },
+      "surface": { "$value": "#ffffff", "$type": "color" },
+      "surfaceRaised": { "$value": "#f2e9f7", "$type": "color" },
+      "border": { "$value": "#6f598f", "$type": "color" },
+      "text": { "$value": "#1b122b", "$type": "color" },
+      "textMuted": { "$value": "#4b3b63", "$type": "color" },
+      "accent": { "$value": "#8f2448", "$type": "color" },
+      "accentText": { "$value": "#ffffff", "$type": "color" },
+      "secondary": { "$value": "#a14312", "$type": "color" },
+      "danger": { "$value": "#b01c37", "$type": "color" },
+      "success": { "$value": "#0f6b4a", "$type": "color" },
+      "focus": { "$value": "#5c1b8a", "$type": "color" }
+    },
+    "highContrast": {
+      "bg": { "$value": "#000000", "$type": "color" },
+      "surface": { "$value": "#0c0a12", "$type": "color" },
+      "surfaceRaised": { "$value": "#181424", "$type": "color" },
+      "border": { "$value": "#ffffff", "$type": "color" },
+      "text": { "$value": "#ffffff", "$type": "color" },
+      "textMuted": { "$value": "#e8e3f5", "$type": "color" },
+      "accent": { "$value": "#ffe156", "$type": "color" },
+      "accentText": { "$value": "#000000", "$type": "color" },
+      "secondary": { "$value": "#ff9e5e", "$type": "color" },
+      "danger": { "$value": "#ff8fa3", "$type": "color" },
+      "success": { "$value": "#7ef7c9", "$type": "color" },
+      "focus": { "$value": "#ffffff", "$type": "color" }
+    },
+    "moduleAccent": {
+      "atelier": { "$value": "#f07b42", "$type": "color" },
+      "puppet": { "$value": "#d95b7a", "$type": "color" },
+      "score": { "$value": "#9b7bf2", "$type": "color" },
+      "skyline": { "$value": "#f6c453", "$type": "color" },
+      "postcard": { "$value": "#f29263", "$type": "color" },
+      "vault": { "$value": "#7ec8e3", "$type": "color" }
+    }
+  },
+  "typography": {
+    "fontUi": {
+      "$value": "system-ui, -apple-system, 'Segoe UI', Roboto, Ubuntu, sans-serif",
+      "$type": "fontFamily"
+    },
+    "fontPixel": {
+      "$value": "ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, monospace",
+      "$type": "fontFamily"
+    },
+    "sizeBody": { "$value": "clamp(1rem, 0.96rem + 0.25vw, 1.0625rem)", "$type": "dimension" },
+    "sizeSmall": { "$value": "clamp(0.875rem, 0.85rem + 0.15vw, 0.9375rem)", "$type": "dimension" },
+    "sizeH3": { "$value": "clamp(1.125rem, 1.05rem + 0.4vw, 1.3rem)", "$type": "dimension" },
+    "sizeH2": { "$value": "clamp(1.35rem, 1.2rem + 0.7vw, 1.75rem)", "$type": "dimension" },
+    "sizeH1": { "$value": "clamp(1.75rem, 1.45rem + 1.4vw, 2.5rem)", "$type": "dimension" }
+  },
+  "space": {
+    "1": { "$value": "4px", "$type": "dimension" },
+    "2": { "$value": "8px", "$type": "dimension" },
+    "3": { "$value": "12px", "$type": "dimension" },
+    "4": { "$value": "16px", "$type": "dimension" },
+    "5": { "$value": "20px", "$type": "dimension" },
+    "6": { "$value": "24px", "$type": "dimension" },
+    "8": { "$value": "32px", "$type": "dimension" },
+    "10": { "$value": "40px", "$type": "dimension" },
+    "12": { "$value": "48px", "$type": "dimension" }
+  },
+  "radius": {
+    "sm": { "$value": "6px", "$type": "dimension" },
+    "md": { "$value": "12px", "$type": "dimension" },
+    "lg": { "$value": "18px", "$type": "dimension" },
+    "pill": { "$value": "9999px", "$type": "dimension" }
+  },
+  "motion": {
+    "fast": { "$value": "100ms", "$type": "duration" },
+    "base": { "$value": "200ms", "$type": "duration" },
+    "slow": { "$value": "400ms", "$type": "duration" },
+    "epic": { "$value": "800ms", "$type": "duration" },
+    "easeStandard": { "$value": "cubic-bezier(0.22, 1, 0.36, 1)", "$type": "cubicBezier" },
+    "easePendulum": { "$value": "cubic-bezier(0.34, 1.45, 0.64, 1)", "$type": "cubicBezier" }
+  },
+  "layer": {
+    "stage": { "$value": "10", "$type": "number" },
+    "tools": { "$value": "20", "$type": "number" },
+    "nav": { "$value": "30", "$type": "number" },
+    "popover": { "$value": "40", "$type": "number" },
+    "toast": { "$value": "50", "$type": "number" },
+    "loader": { "$value": "60", "$type": "number" }
+  }
+}

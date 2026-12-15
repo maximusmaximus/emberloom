@@ -1,0 +1,16 @@
+{
+  "specVersion": "0.1.1",
+  "budgets": {
+    "initialHtmlAndCriticalCssGzipBytes": 14336,
+    "initialJsGzipBytes": 92160,
+    "inlineLogoRawBytes": 3072,
+    "fontsTotalBytes": 61440,
+    "modulesGzipBytes": {
+      "atelier": 153600,
+      "puppet": 184320,
+      "score": 122880,
+      "skyline": 460800,
+      "vault": 153600
+    }
+  }
+}

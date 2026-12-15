@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Emberloom — Draw a character. Give it a voice. Swing at dusk.</title>
+    <meta
+      name="description"
+      content="Emberloom is an installable creative PWA built from the Duskloom 0.1.1 specification: pixel sprites, rigged puppets, generative soundtracks, and a painted dusk skyline."
+    />
+    <meta property="og:title" content="Emberloom — Creative Dusk Studio" />
+    <meta
+      property="og:description"
+      content="Draw a character. Give it a voice. Swing it through a painted city at dusk."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://maximusmaximus.github.io/emberloom/" />
+    <meta property="og:image" content="https://maximusmaximus.github.io/emberloom/og-pages.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Emberloom sunset skyline mark with pixel dusk palette strip"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Emberloom — Creative Dusk Studio" />
+    <meta name="twitter:image" content="https://maximusmaximus.github.io/emberloom/og-pages.png" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <style>
+      :root {
+        --bg: #120d1d;
+        --surface: #1c152c;
+        --raised: #271d3d;
+        --border: #5c487d;
+        --text: #f6f0fa;
+        --muted: #cbbde3;
+        --accent: #f6c453;
+        --accent-ink: #120d1d;
+        --rose: #d95b7a;
+        --ember: #f07b42;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-block-size: 100dvh;
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      a { color: var(--accent); text-underline-offset: 3px; }
+      :focus-visible { outline: 3px solid #ffd97d; outline-offset: 2px; }
+      .wrap { max-inline-size: 1040px; margin-inline: auto; padding: 20px; display: grid; gap: 24px; }
+      .hero {
+        background: linear-gradient(155deg, #120d1d 0%, #271d3d 65%, #35214d 100%);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: clamp(20px, 4vw, 40px);
+        display: grid;
+        gap: 20px;
+        justify-items: center;
+        text-align: center;
+      }
+      .el-sun{transform-origin:160px 92px;animation:elSun .45s cubic-bezier(.22,1,.36,1) both,elBreathe 2.4s ease-in-out 2.4s infinite}
+      .el-thr{stroke-dasharray:290;stroke-dashoffset:290;animation:elThr 1s cubic-bezier(.34,1.45,.64,1) .3s forwards}
+      .el-tw{transform-origin:bottom;transform:scaleY(0);animation:elTw .45s cubic-bezier(.22,1,.36,1) forwards}
+      .el-tw:nth-child(1){animation-delay:1.1s}.el-tw:nth-child(2){animation-delay:1.18s}.el-tw:nth-child(3){animation-delay:1.26s}.el-tw:nth-child(4){animation-delay:1.34s}.el-tw:nth-child(5){animation-delay:1.42s}
+      @keyframes elSun{from{transform:translateY(12px) scale(.6)}to{transform:translateY(0) scale(1)}}
+      @keyframes elThr{to{stroke-dashoffset:0}}
+      @keyframes elTw{to{transform:scaleY(1)}}
+      @keyframes elBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+      @media(prefers-reduced-motion:reduce){.el-sun,.el-thr,.el-tw{animation:none!important;transform:none;stroke-dashoffset:0}}
+      h1 { margin: 0; font-size: clamp(1.9rem, 4vw, 3rem); letter-spacing: 0.06em; }
+      .lead { margin: 0; max-inline-size: 58ch; color: var(--muted); font-size: 1.1rem; }
+      .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-block-size: 44px; padding: 0 20px; border-radius: 12px;
+        border: 1px solid var(--border); background: var(--raised);
+        color: var(--text); font-weight: 700; text-decoration: none; cursor: pointer;
+      }
+      .btn-p { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px;
+        display: grid;
+        gap: 16px;
+      }
+      .demo-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+      @media (min-width: 720px) { .demo-grid { grid-template-columns: 1fr 1fr; align-items: center; } }
+      canvas {
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+        background: repeating-conic-gradient(#1f1730 0% 25%, #291f3d 0% 50%) 50% / 16px 16px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+      }
+      .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { padding: 10px; border: 1px solid var(--border); text-align: left; }
+      th { background: var(--raised); }
+      footer { color: var(--muted); font-size: 0.92rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block-end: 24px; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="hero" aria-labelledby="hero-title">
+        <div role="img" aria-label="Emberloom animated sun and loom thread logo" style="width:min(80vw,320px)">
+          <svg viewBox="0 0 320 140" width="320" height="140" style="width:100%;height:auto">
+            <defs>
+              <radialGradient id="pg" cx="50%" cy="62%" r="48%">
+                <stop offset="0%" stop-color="#f6c453"/>
+                <stop offset="55%" stop-color="#f07b42" stop-opacity=".4"/>
+                <stop offset="100%" stop-color="#120d1d" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="pt" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#d95b7a"/>
+                <stop offset="100%" stop-color="#f6c453"/>
+              </linearGradient>
+            </defs>
+            <circle cx="160" cy="92" r="68" fill="url(#pg)"/>
+            <circle class="el-sun" cx="160" cy="92" r="30" fill="#f6c453"/>
+            <path class="el-thr" d="M36 22 C 74 102, 128 118, 160 98 C 192 78, 236 116, 284 116" fill="none" stroke="url(#pt)" stroke-width="3.5" stroke-linecap="round"/>
+            <g fill="#271d3d" stroke="#d95b7a" stroke-opacity=".5">
+              <rect class="el-tw" x="104" y="100" width="14" height="22" rx="1"/>
+              <rect class="el-tw" x="124" y="90" width="16" height="32" rx="1"/>
+              <rect class="el-tw" x="146" y="96" width="15" height="26" rx="1"/>
+              <rect class="el-tw" x="168" y="86" width="18" height="36" rx="1"/>
+              <rect class="el-tw" x="192" y="98" width="15" height="24" rx="1"/>
+            </g>
+          </svg>
+        </div>
+        <h1 id="hero-title">Emberloom</h1>
+        <p class="lead">
+          Draw a character. Give it a voice. Swing it through a painted city at dusk.
+          Local-first, zero cookies on this page, no account needed to try.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-p" href="__LIVE_APP_URL__">Launch Emberloom App</a>
+          <a class="btn" href="__LIVE_APP_URL__/privacy">Privacy &amp; Terms</a>
+          <a class="btn" href="https://github.com/maximusmaximus/duskloom">Read Duskloom Spec</a>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="demo-title">
+        <div>
+          <h2 id="demo-title" style="margin:0 0 4px">Interactive Atelier Sprite Demo (Offline &amp; Sensor-Free)</h2>
+          <p style="margin:0;color:var(--muted)">
+            Try the deterministic pixel sprite pipeline directly on the bundled Lantern Fox character with zero backend calls.
+          </p>
+        </div>
+        <div class="demo-grid">
+          <div style="display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap">
+            <canvas id="demo-anim" width="16" height="16" style="width:144px;height:144px" aria-label="Animated pixel sprite preview"></canvas>
+            <canvas id="demo-sheet" width="64" height="128" style="width:192px;height:auto" aria-label="Generated sprite sheet preview"></canvas>
+          </div>
+          <div style="display:grid;gap:12px">
+            <div class="controls">
+              <label for="demo-pose"><strong>Pose:</strong></label>
+              <select id="demo-pose" class="btn">
+                <option value="idle">Idle</option>
+                <option value="walk">Walk</option>
+                <option value="run">Run</option>
+                <option value="jump">Jump</option>
+              </select>
+              <label for="demo-palette"><strong>Palette:</strong></label>
+              <select id="demo-palette" class="btn">
+                <option value="ember">Dusk Ember</option>
+                <option value="river">Twilight River</option>
+                <option value="rose">Rose Lantern</option>
+              </select>
+            </div>
+            <div class="controls">
+              <label><input type="checkbox" id="demo-outline" checked /> Outline pass</label>
+              <label><input type="checkbox" id="demo-mirror" checked /> Auto-mirror left cycles</label>
+            </div>
+            <div class="controls">
+              <button type="button" class="btn btn-p" id="demo-download">Download Sprite PNG</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="credits-title">
+        <h2 id="credits-title" style="margin:0">Built from the Duskloom Spec &amp; Inspired by</h2>
+        <p style="margin:0;color:var(--muted)">
+          Emberloom implements version <strong>0.1.1</strong> of the
+          <a href="https://github.com/maximusmaximus/duskloom">Duskloom specification</a>.
+          It borrows ideas, never code, from three open-source projects:
+        </p>
+        <table>
+          <thead>
+            <tr><th>Source Repo</th><th>Domain</th><th>Inspiration</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="https://github.com/cayden970207/nb3-pixel-character-craft">cayden970207/nb3-pixel-character-craft</a></td>
+              <td>Sprites</td>
+              <td>Pose-driven mannequins, pixel-pitch grid extraction and auto-mirrored sprite sheets</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/shino369/live2d-from-image">shino369/live2d-from-image</a></td>
+              <td>Puppets</td>
+              <td>Turning one illustration into a layered, expressive rigged avatar with motion checks</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/earthtojake/swingverse">earthtojake/swingverse</a></td>
+              <td>Swinging</td>
+              <td>Painted sunset skyline, momentum-based rope swinging and checkpoint runs</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <footer>
+        <span>Emberloom · MIT Licence · Zero cookies &amp; zero third-party scripts on this static demo page</span>
+        <span>
+          <a href="https://github.com/maximusmaximus/emberloom">Source Repository</a> ·
+          <a href="__LIVE_APP_URL__/privacy">Privacy</a> ·
+          <a href="__LIVE_APP_URL__/terms">Terms</a>
+        </span>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        const PALETTES = {
+          ember: ["#120d1d", "#35214d", "#d95b7a", "#f07b42", "#f6c453", "#f6f0fa"],
+          river: ["#0e1628", "#243b6b", "#5c7bd9", "#7ec8e3", "#f6c453", "#f2f6ff"],
+          rose: ["#1a0d1c", "#4d1d3c", "#a8325e", "#e86a82", "#ffd29d", "#fff5ee"]
+        };
+        const ROWS = [
+          "....3......3....","...343....343...","...3443333443...","..344444444443..",
+          "..345044440543..","..344442244443..","...3445555443...","....22222222....",
+          "...2211111122...","..221144441122..","..341111111143..","...3111111113...",
+          "....111..111....","....111..111....","...000....000...","................"
+        ];
+        const poseSel = document.getElementById("demo-pose");
+        const palSel = document.getElementById("demo-palette");
+        const outChk = document.getElementById("demo-outline");
+        const mirChk = document.getElementById("demo-mirror");
+        const animC = document.getElementById("demo-anim");
+        const sheetC = document.getElementById("demo-sheet");
+        const dlBtn = document.getElementById("demo-download");
+        let frame = 0;
+
+        function buildBase(palKey, withOutline) {
+          const pal = PALETTES[palKey] || PALETTES.ember;
+          const grid = Array.from({ length: 16 }, () => Array(16).fill(null));
+          for (let y = 0; y < 16; y++) {
+            for (let x = 0; x < 16; x++) {
+              const ch = ROWS[y][x];
+              if (ch !== ".") grid[y][x] = pal[Number(ch)];
+            }
+          }
+          if (withOutline) {
+            const copy = grid.map((r) => r.slice());
+            const dirs = [[-1,0],[1,0],[0,-1],[0,1]];
+            for (let y = 0; y < 16; y++) {
+              for (let x = 0; x < 16; x++) {
+                if (grid[y][x]) continue;
+                for (const [dx, dy] of dirs) {
+                  if (grid[y + dy] && grid[y + dy][x + dx]) {
+                    copy[y][x] = pal[0];
+                    break;
+                  }
+                }
+              }
+            }
+            return copy;
+          }
+          return grid;
+        }
+
+        function poseFrame(base, pose, idx, mirror) {
+          const out = Array.from({ length: 16 }, () => Array(16).fill(null));
+          const dy = pose === "idle" ? (idx % 2) : pose === "jump" ? [-1,-2,-3,-1][idx] : (idx % 2 ? -1 : 0);
+          const leg = pose === "walk" ? [0,1,0,-1][idx] : pose === "run" ? (idx % 2 ? -2 : 2) : 0;
+          for (let y = 0; y < 16; y++) {
+            for (let x = 0; x < 16; x++) {
+              const col = base[y][x];
+              if (!col) continue;
+              const nx = x + (y >= 10 ? leg : 0);
+              const ny = y + dy;
+              if (nx >= 0 && nx < 16 && ny >= 0 && ny < 16) {
+                out[ny][mirror ? 15 - nx : nx] = col;
+              }
+            }
+          }
+          return out;
+        }
+
+        function drawSheet() {
+          const base = buildBase(palSel.value, outChk.checked);
+          const poses = ["idle", "walk", "run", "jump"];
+          const facings = mirChk.checked ? [false, true] : [false];
+          sheetC.width = 64;
+          sheetC.height = poses.length * facings.length * 16;
+          const sctx = sheetC.getContext("2d");
+          sctx.clearRect(0, 0, sheetC.width, sheetC.height);
+          let row = 0;
+          for (const mirror of facings) {
+            for (const p of poses) {
+              for (let f = 0; f < 4; f++) {
+                const fr = poseFrame(base, p, f, mirror);
+                for (let y = 0; y < 16; y++) {
+                  for (let x = 0; x < 16; x++) {
+                    if (!fr[y][x]) continue;
+                    sctx.fillStyle = fr[y][x];
+                    sctx.fillRect(f * 16 + x, row * 16 + y, 1, 1);
+                  }
+                }
+              }
+              row++;
+            }
+          }
+          const actx = animC.getContext("2d");
+          actx.clearRect(0, 0, 16, 16);
+          const active = poseFrame(base, poseSel.value, frame, false);
+          for (let y = 0; y < 16; y++) {
+            for (let x = 0; x < 16; x++) {
+              if (!active[y][x]) continue;
+              actx.fillStyle = active[y][x];
+              actx.fillRect(x, y, 1, 1);
+            }
+          }
+        }
+
+        poseSel.addEventListener("change", drawSheet);
+        palSel.addEventListener("change", drawSheet);
+        outChk.addEventListener("change", drawSheet);
+        mirChk.addEventListener("change", drawSheet);
+        dlBtn.addEventListener("click", function () {
+          const a = document.createElement("a");
+          a.href = sheetC.toDataURL("image/png");
+          a.download = "emberloom-demo-spritesheet.png";
+          a.click();
+        });
+
+        drawSheet();
+        const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduced) {
+          setInterval(function () {
+            frame = (frame + 1) % 4;
+            drawSheet();
+          }, 220);
+        }
+      })();
+    </script>
+  </body>
+</html>

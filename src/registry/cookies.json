@@ -1,0 +1,54 @@
+{
+  "specVersion": "0.1.1",
+  "cookies": [
+    {
+      "name": "dl_consent",
+      "type": "First-party cookie",
+      "purpose": "Remembers your cookie choices so we do not ask every visit",
+      "lifetime": "12 months",
+      "maxAgeSeconds": 31536000,
+      "consent": "not-needed",
+      "consentLabel": "Not needed (it stores your choice)",
+      "httpOnly": false
+    },
+    {
+      "name": "dl_session",
+      "type": "First-party cookie, HttpOnly, Secure, SameSite Lax",
+      "purpose": "Keeps you signed in after Google sign-in, so you do not sign in on every page",
+      "lifetime": "Up to 30 days, renewed while you use the app",
+      "maxAgeSeconds": 2592000,
+      "consent": "not-needed",
+      "consentLabel": "Not needed (strictly necessary once you sign in)",
+      "httpOnly": true
+    },
+    {
+      "name": "dl_pair",
+      "type": "First-party cookie, HttpOnly, Secure, SameSite Strict",
+      "purpose": "Holds a one-time pairing secret so your phone and screen can connect",
+      "lifetime": "30 minutes",
+      "maxAgeSeconds": 1800,
+      "consent": "not-needed",
+      "consentLabel": "Not needed (you asked to pair)",
+      "httpOnly": true
+    },
+    {
+      "name": "dl_prefs",
+      "type": "First-party cookie",
+      "purpose": "Remembers theme, motion setting, sound volume and last module so the app opens the way you left it",
+      "lifetime": "6 months",
+      "maxAgeSeconds": 15552000,
+      "consent": "asked",
+      "consentLabel": "Asked. If you decline, preferences last only for the visit",
+      "httpOnly": false
+    }
+  ],
+  "browserStorage": [
+    {
+      "name": "IndexedDB, OPFS, Cache Storage, service worker",
+      "type": "Browser storage",
+      "purpose": "Keeps your creations and the app available offline and makes repeat loads fast",
+      "lifetime": "Until you clear it",
+      "consentLabel": "Not needed (you asked to save locally); visible and deletable in Vault"
+    }
+  ]
+}

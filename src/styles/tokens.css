@@ -1,0 +1,155 @@
+/* Generated from tokens/design-tokens.json — do not edit manually. */
+
+:root {
+  --dusk-ink: #120d1d;
+  --dusk-ink-elevated: #1c152c;
+  --dusk-plum: #35214d;
+  --dusk-rose: #d95b7a;
+  --dusk-ember: #f07b42;
+  --dusk-gold: #f6c453;
+  --dusk-haze: #b9a7d6;
+  --dusk-mist: #f6f0fa;
+  --accent-atelier: #f07b42;
+  --accent-puppet: #d95b7a;
+  --accent-score: #9b7bf2;
+  --accent-skyline: #f6c453;
+  --accent-postcard: #f29263;
+  --accent-vault: #7ec8e3;
+  --type-font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, Ubuntu, sans-serif;
+  --type-font-pixel: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, monospace;
+  --type-size-body: clamp(1rem, 0.96rem + 0.25vw, 1.0625rem);
+  --type-size-small: clamp(0.875rem, 0.85rem + 0.15vw, 0.9375rem);
+  --type-size-h3: clamp(1.125rem, 1.05rem + 0.4vw, 1.3rem);
+  --type-size-h2: clamp(1.35rem, 1.2rem + 0.7vw, 1.75rem);
+  --type-size-h1: clamp(1.75rem, 1.45rem + 1.4vw, 2.5rem);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 9999px;
+  --motion-fast: 100ms;
+  --motion-base: 200ms;
+  --motion-slow: 400ms;
+  --motion-epic: 800ms;
+  --motion-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-pendulum: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --z-stage: 10;
+  --z-tools: 20;
+  --z-nav: 30;
+  --z-popover: 40;
+  --z-toast: 50;
+  --z-loader: 60;
+  --motion-scale: 1;
+  --color-bg: #120d1d;
+  --color-surface: #1c152c;
+  --color-surface-raised: #271d3d;
+  --color-border: #5c487d;
+  --color-text: #f6f0fa;
+  --color-text-muted: #cbbde3;
+  --color-accent: #f6c453;
+  --color-accent-text: #120d1d;
+  --color-secondary: #f07b42;
+  --color-danger: #ff7a8a;
+  --color-success: #6ee7b7;
+  --color-focus: #ffd97d;
+}
+
+:root[data-theme="dark"] {
+  --color-bg: #120d1d;
+  --color-surface: #1c152c;
+  --color-surface-raised: #271d3d;
+  --color-border: #5c487d;
+  --color-text: #f6f0fa;
+  --color-text-muted: #cbbde3;
+  --color-accent: #f6c453;
+  --color-accent-text: #120d1d;
+  --color-secondary: #f07b42;
+  --color-danger: #ff7a8a;
+  --color-success: #6ee7b7;
+  --color-focus: #ffd97d;
+}
+
+:root[data-theme="light"] {
+  --color-bg: #faf5f2;
+  --color-surface: #ffffff;
+  --color-surface-raised: #f2e9f7;
+  --color-border: #6f598f;
+  --color-text: #1b122b;
+  --color-text-muted: #4b3b63;
+  --color-accent: #8f2448;
+  --color-accent-text: #ffffff;
+  --color-secondary: #a14312;
+  --color-danger: #b01c37;
+  --color-success: #0f6b4a;
+  --color-focus: #5c1b8a;
+}
+
+:root[data-theme="high-contrast"] {
+  --color-bg: #000000;
+  --color-surface: #0c0a12;
+  --color-surface-raised: #181424;
+  --color-border: #ffffff;
+  --color-text: #ffffff;
+  --color-text-muted: #e8e3f5;
+  --color-accent: #ffe156;
+  --color-accent-text: #000000;
+  --color-secondary: #ff9e5e;
+  --color-danger: #ff8fa3;
+  --color-success: #7ef7c9;
+  --color-focus: #ffffff;
+}
+
+@media (prefers-color-scheme: light) {
+
+  :root:not([data-theme]) {
+    --color-bg: #faf5f2;
+    --color-surface: #ffffff;
+    --color-surface-raised: #f2e9f7;
+    --color-border: #6f598f;
+    --color-text: #1b122b;
+    --color-text-muted: #4b3b63;
+    --color-accent: #8f2448;
+    --color-accent-text: #ffffff;
+    --color-secondary: #a14312;
+    --color-danger: #b01c37;
+    --color-success: #0f6b4a;
+    --color-focus: #5c1b8a;
+  }
+
+}
+
+@media (prefers-contrast: more) {
+
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    --color-bg: #000000;
+    --color-surface: #0c0a12;
+    --color-surface-raised: #181424;
+    --color-border: #ffffff;
+    --color-text: #ffffff;
+    --color-text-muted: #e8e3f5;
+    --color-accent: #ffe156;
+    --color-accent-text: #000000;
+    --color-secondary: #ff9e5e;
+    --color-danger: #ff8fa3;
+    --color-success: #7ef7c9;
+    --color-focus: #ffffff;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  :root { --motion-scale: 0; }
+
+}
+
+:root[data-reduced-motion="true"] { --motion-scale: 0; }
+

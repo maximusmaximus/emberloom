@@ -1,0 +1,166 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "emberloom",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-08",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/*",
+      "/s/*",
+      "/og/*",
+      "/pair/*",
+      "/m",
+      "/healthz"
+    ]
+  },
+  "vars": {
+    "RELEASE_ID": "0.1.1",
+    "TEMPLATE_VERSION": "v1",
+    "APP_NAME": "Emberloom",
+    "GOOGLE_CLIENT_ID": "",
+    "TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
+    "TURNSTILE_TEST_MODE": "true",
+    "PAGES_URL": "https://maximusmaximus.github.io/emberloom/"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "emberloom-db",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "BLOBS",
+      "bucket_name": "emberloom-blobs"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "CONFIG",
+      "id": "00000000000000000000000000000000"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "PAIR_ROOM",
+        "class_name": "PairRoom"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["PairRoom"]
+    }
+  ],
+  "analytics_engine_datasets": [
+    {
+      "binding": "METRICS",
+      "dataset": "emberloom_metrics"
+    }
+  ],
+  "env": {
+    "preview": {
+      "name": "emberloom-preview",
+      "vars": {
+        "RELEASE_ID": "0.1.1-preview",
+        "TEMPLATE_VERSION": "v1",
+        "APP_NAME": "Emberloom",
+        "GOOGLE_CLIENT_ID": "",
+        "TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
+        "TURNSTILE_TEST_MODE": "true",
+        "PAGES_URL": "https://maximusmaximus.github.io/emberloom/"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "emberloom-db-preview",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "r2_buckets": [
+        {
+          "binding": "BLOBS",
+          "bucket_name": "emberloom-blobs-preview"
+        }
+      ],
+      "kv_namespaces": [
+        {
+          "binding": "CONFIG",
+          "id": "00000000000000000000000000000001"
+        }
+      ],
+      "durable_objects": {
+        "bindings": [
+          {
+            "name": "PAIR_ROOM",
+            "class_name": "PairRoom"
+          }
+        ]
+      },
+      "analytics_engine_datasets": [
+        {
+          "binding": "METRICS",
+          "dataset": "emberloom_metrics_preview"
+        }
+      ]
+    },
+    "staging": {
+      "name": "emberloom-staging",
+      "vars": {
+        "RELEASE_ID": "0.1.1-staging",
+        "TEMPLATE_VERSION": "v1",
+        "APP_NAME": "Emberloom",
+        "GOOGLE_CLIENT_ID": "",
+        "TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
+        "TURNSTILE_TEST_MODE": "true",
+        "PAGES_URL": "https://maximusmaximus.github.io/emberloom/"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "emberloom-db-staging",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "r2_buckets": [
+        {
+          "binding": "BLOBS",
+          "bucket_name": "emberloom-blobs-staging"
+        }
+      ],
+      "kv_namespaces": [
+        {
+          "binding": "CONFIG",
+          "id": "00000000000000000000000000000002"
+        }
+      ],
+      "durable_objects": {
+        "bindings": [
+          {
+            "name": "PAIR_ROOM",
+            "class_name": "PairRoom"
+          }
+        ]
+      },
+      "analytics_engine_datasets": [
+        {
+          "binding": "METRICS",
+          "dataset": "emberloom_metrics_staging"
+        }
+      ]
+    }
+  }
+}

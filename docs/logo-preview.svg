@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="Emberloom animated loading logo — The thread and the sun">
+  <defs>
+    <radialGradient id="sunGlow" cx="50%" cy="46%" r="36%">
+      <stop offset="0%" stop-color="#f6c453" stop-opacity="0.72"/>
+      <stop offset="48%" stop-color="#f07b42" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#120d1d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sunDisc" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f6c453"/>
+      <stop offset="65%" stop-color="#f07b42"/>
+      <stop offset="100%" stop-color="#d95b7a"/>
+    </linearGradient>
+    <linearGradient id="threadGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d95b7a"/>
+      <stop offset="50%" stop-color="#f07b42"/>
+      <stop offset="100%" stop-color="#f6c453"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="320" rx="20" fill="#120d1d"/>
+  <circle cx="320" cy="140" r="140" fill="url(#sunGlow)"/>
+  <circle cx="320" cy="140" r="52" fill="url(#sunDisc)"/>
+  <path d="M120 42 C 175 162, 265 186, 320 154 C 375 122, 445 184, 520 184" fill="none" stroke="url(#threadGrad)" stroke-width="4.5" stroke-linecap="round"/>
+  <g fill="#271d3d" stroke="#d95b7a" stroke-opacity="0.45" stroke-width="1.5">
+    <rect x="218" y="160" width="22" height="32" rx="2"/>
+    <rect x="252" y="146" width="26" height="46" rx="2"/>
+    <rect x="290" y="154" width="24" height="38" rx="2"/>
+    <rect x="330" y="140" width="28" height="52" rx="2"/>
+    <rect x="372" y="156" width="24" height="36" rx="2"/>
+  </g>
+  <line x1="170" y1="194" x2="470" y2="194" stroke="url(#threadGrad)" stroke-width="2" stroke-linecap="round"/>
+  <text x="320" y="252" text-anchor="middle" fill="#f6f0fa" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="38" font-weight="700" letter-spacing="6">EMBERLOOM</text>
+  <text x="320" y="280" text-anchor="middle" fill="#cbbde3" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" letter-spacing="1.5">THE THREAD AND THE SUN · DUSKLOOM SPEC 0.1.1</text>
+</svg>

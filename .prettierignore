@@ -1,0 +1,8 @@
+dist/
+dist-pages/
+coverage/
+playwright-report/
+test-results/
+.lighthouseci/
+src/generated/
+src/styles/tokens.css
